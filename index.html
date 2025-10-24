@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>the safety group ever:]/title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#7dd3fc">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071028;--card:#0b1220;--accent:#7dd3fc;--muted:#9ca3af}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(circle at 10% 10%, rgba(125,211,252,0.03), transparent 20%), radial-gradient(circle at 90% 90%, rgba(125,211,252,0.02), transparent 18%), var(--bg);color:#e6eef8}
+    .wrap{max-width:900px;margin:30px auto;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);box-shadow:0 8px 40px rgba(2,6,23,0.6)}
+    h1{margin:0 0 12px;color:var(--accent)}
+    .meta{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+    .meta input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .meta button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#012;cursor:pointer}
+    .chat{height:520px;overflow:auto;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .composer{display:flex;gap:8px;margin-top:12px}
+    .composer input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .composer button{padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:#012;cursor:pointer}
+
+    /* message style */
+    .message{margin-bottom:14px;max-width:86%}
+    .msg-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .name-label{font-weight:700;color:#e6eef8}
+    .time-label{font-size:11px;color:var(--muted)}
+    .msg-bubble{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.02);white-space:pre-wrap;line-height:1.35}
+    .me .msg-bubble{background:linear-gradient(90deg, rgba(125,211,252,0.12), rgba(125,211,252,0.06))}
+
+    small.hint{color:var(--muted);display:block;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SchoolChat</h1>
+    <div class="meta">
+      <input id="SKTK2025" placeholder="Kod sekolah">
+      <input id="nameInput" placeholder="Nicknames ">
+      <button id="joinBtn">Join</button>
+      <div style="flex:1"></div>
+      <small class="hint"  <code></code>.sek tk  je</small>
+    </div>
+
+    <div id="chatContainer" style="display:none">
+      <div class="chat" id="chat"></div>
+      <div class="composer">
+        <input id="msgInput" placeholder="Taip mesej...">
+        <button id="sendBtn">Hantar</button>
+      </div>
+      <small class="hint">Messages: stored on Firebase Realtime Database (anonymous login).</small>
+    </div>
+  </div>
+
+  <!-- Firebase (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <!-- App script (simpan sebagai app.js) -->
+  <script src="app.js"></script>
+
+  <!-- Register Service Worker for PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(() => console.log('SW registered'))
+          .catch(e => console.log('SW failed', e));
+      });
+    }
+  </script>
+</body>
+</html>
